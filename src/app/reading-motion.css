@@ -25,3 +25,67 @@ html:has(.reading-mode[data-active="true"]){scroll-behavior:smooth;scroll-paddin
 @media(prefers-reduced-motion:reduce){.reading-mode .photo-viewer.read-photo-closing{animation:none!important}}
 
 html:has(.reading-mode[data-active="true"]) .site-header{background:#171b20f5;border-bottom:1px solid #b7b99922}
+
+/* Typography upgrade (Plus Jakarta Sans + JetBrains Mono) and SVG icon alignment */
+body{font-family:var(--font-sans),system-ui,-apple-system,sans-serif}
+.mono,.eyebrow,.brand small,.system-label,.directory-number,.scroll-cue,.location strong,.reading-nav>a>span:first-child,.reading-sector-label>span,.status,.project-top>.mono,.project-preview figcaption,.project-open-link,.ev-guide-toggle,.ev-guide-heading h2,.ev-guide-note,.map-rooms strong{font-family:var(--font-mono),ui-monospace,SFMono-Regular,monospace}
+
+.ui-icon{display:inline-block;flex-shrink:0;vertical-align:middle}
+.inline-icon-row,.directory-toggle-label,.back-to-top,.room-back,.experience-actions button,.room-objects button,.project-open-link,.ev-guide-go,.map-position,.contact-channel>button,.ev-guide-heading>button{display:inline-flex;align-items:center;gap:6px}
+.ev-guide-heading>button{justify-content:center}
+.project-open-link{display:inline-flex;justify-content:center;width:100%}
+.ev-guide-go{display:flex;justify-content:space-between;align-items:center}
+.reading-nav>a{align-items:center;justify-content:space-between}
+.reading-nav-label{flex:1}
+
+/* Reading Mode Hero & Skills Section */
+.reading-role{font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.8px;color:var(--amber);margin:-10px 0 16px}
+.reading-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.reading-hero-actions .utility-button{padding:10px 14px;font-size:12px}
+
+.skills-section{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.skills-section>h3{font-size:22px;font-weight:500;margin:8px 0 18px}
+.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.skill-card{border:1px solid #b5c1b326;background:#b7beaf05;padding:18px;display:flex;flex-direction:column;gap:10px}
+.skill-card-head{display:flex;align-items:center;gap:10px}
+.skill-icon{width:32px;height:32px;display:grid;place-items:center;border:1px solid #c4aa7b44;background:#c4aa7b0d;color:var(--amber);flex-shrink:0}
+.skill-card h4{font-size:15px;font-weight:600;line-height:1.35}
+.skill-card p{font-size:12.5px;line-height:1.7;color:#9aa9a1}
+.skill-chips{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.skill-chips li{font-family:var(--font-mono),monospace;font-size:10.5px;padding:5px 9px;border:1px solid var(--line);background:#171b2066;color:#c9d1c7}
+
+/* Mobile Readability & Layout Polish for Mode Baca */
+@media(max-width:700px){
+  .reading-mode{padding:86px 5% 0}
+  .reading-intro h1{font-size:clamp(28px,8vw,38px);letter-spacing:-.8px;margin:14px 0 12px}
+  .reading-role{font-size:11px;margin:0 0 12px}
+  .reading-intro>p{font-size:13.5px;line-height:1.75}
+  .reading-hero-actions{gap:8px;margin:18px 0 4px}
+  .reading-hero-actions .utility-button{flex:1 1 auto;justify-content:center;font-size:11.5px;min-height:40px}
+  .reading-nav{grid-template-columns:1fr 1fr;gap:8px;margin:24px 0 34px}
+  .reading-nav>a{font-size:11.5px;padding:11px 10px;min-height:42px;gap:6px}
+  .reading-sector{padding:28px 0 36px;gap:16px}
+  .reading-sector-label>span{font-size:32px}
+  .reading-sector-label>small{font-size:11px}
+  .reading-sector-body>h2{font-size:24px;margin-bottom:14px}
+  .section-intro{font-size:13.5px;line-height:1.75}
+  .operator-info h3{font-size:20px}
+  .operator-info>p,.education p{font-size:12.5px}
+  .education h4{font-size:14.5px}
+  .interest-tags>span{font-size:11px;padding:6px 10px}
+  .skills-grid{grid-template-columns:1fr;gap:12px}
+  .skill-card{padding:16px}
+  .skill-card p{font-size:12.5px}
+  .skill-chips li{font-size:11px}
+  .project-card p,.achievement-card p,.contact-channel p,.ev-note p{font-size:13px;line-height:1.75}
+  .reading-footer{padding:28px 0 88px;gap:14px}
+  .reading-footer p{font-size:11.5px}
+  .reading-footer>a{font-size:12px}
+  .mode-button{font-size:11px;padding:7px 10px;min-height:34px}
+  .header-cv{font-size:11px;padding:7px 10px;min-height:34px}
+}
+@media(max-width:520px){
+  .operator-grid{grid-template-columns:1fr;gap:18px}
+  .portrait-slot{max-width:220px;min-height:240px}
+  .reading-nav{grid-template-columns:1fr}
+}

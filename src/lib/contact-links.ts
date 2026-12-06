@@ -14,18 +14,30 @@ export function contactLink(kind: ContactKind, value: string | null | undefined)
     const url = new URL(input);
     if (url.protocol !== "https:" || url.username || url.password || url.port) return null;
     const host = url.hostname.toLowerCase().replace(/^www\./, "");
-    if (host !== (kind === "github" ? "github.com" : "instagram.com")) return null;
+    const expectedHost = kind === "github" ? "github.com" : kind === "instagram" ? "instagram.com" : "linkedin.com";
+    if (host !== expectedHost) return null;
     const path = url.pathname.replace(/\/$/, "");
-    const pattern = kind === "github" ? /^\/[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i : /^\/[a-z0-9._]{1,30}$/i;
+    const pattern =
+      kind === "github"
+        ? /^\/[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i
+        : kind === "instagram"
+          ? /^\/[a-z0-9._]{1,30}$/i
+          : /^\/in\/[a-z0-9-]{3,100}$/i;
     if (!pattern.test(path)) return null;
     return `https://${host}${path}`;
   } catch { return null; }
 }
 
-export function contactEntries(config: Record<ContactKind, string | null>, legacy: Contact[] = []) {
-  return (["email", "github", "instagram"] as const).map(kind => {
+export function contactEntries(config: Partial<Record<ContactKind, string | null>>, legacy: Contact[] = []) {
+  const labels: Record<ContactKind, string> = {
+    email: "Email",
+    github: "GitHub",
+    instagram: "Instagram",
+    linkedin: "LinkedIn",
+  };
+  return (["email", "github", "instagram", "linkedin"] as const).map(kind => {
     const old = legacy.find(item => item.label.toLowerCase() === kind);
     const raw = config[kind] ?? old?.url ?? null;
-    return { kind, label: kind === "email" ? "Email" : kind === "github" ? "GitHub" : "Instagram", url: contactLink(kind, raw), configured: Boolean(raw?.trim()) };
+    return { kind, label: labels[kind], url: contactLink(kind, raw), configured: Boolean(raw?.trim()) };
   });
 }

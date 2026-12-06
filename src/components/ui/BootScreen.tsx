@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
+import { ArrowUpRightIcon } from "./Icons";
 
 export default function BootScreen({step,ready,reducedMotion,onRead,onDone}:{step:number;ready:boolean;reducedMotion:boolean;onRead:()=>void;onDone:()=>void}){
  const skip=useRef<HTMLButtonElement>(null),[slow,setSlow]=useState(false);
@@ -18,10 +19,10 @@ export default function BootScreen({step,ready,reducedMotion,onRead,onDone}:{ste
  return <section className={`boot-screen ${ready?"boot-screen-ready":""}`} role="dialog" aria-modal="true" aria-labelledby="boot-title" aria-describedby="boot-message" aria-busy={!ready} onTransitionEnd={event=>{if(ready&&event.target===event.currentTarget&&event.propertyName==="opacity")onDone();}}>
   <div className="boot-scan" aria-hidden="true"/>
   <div className="boot-console">
-   <div className="boot-main"><div className="boot-unit" aria-hidden="true"><span className="boot-antenna"/><div className="boot-face"><i/><i/></div><span className="boot-unit-body"/></div><h2 id="boot-title">SYAHDAN</h2></div>
+   <div className="boot-main"><div className="boot-unit" aria-hidden="true"><span className="boot-antenna"/><div className="boot-face"><i/><i/></div><span className="boot-unit-body"/></div><h2 id="boot-title">LOADING</h2></div>
    <div className="boot-progress-copy"><p id="boot-message" role="status" aria-live="polite">{ready?"Siap!":"Memuat…"}</p><span aria-hidden="true">{completed*25}%</span></div>
    <div className="boot-progress" role="progressbar" aria-label="Persiapan fasilitas 3D" aria-valuemin={0} aria-valuemax={4} aria-valuenow={completed} aria-valuetext={`${completed} dari 4 tahap siap`}><div style={{width:`${completed*25}%`}}/></div>
-   <div className="boot-bottom">{slow&&!ready&&<p>Agak lama? Coba mode baca.</p>}<button ref={skip} onClick={onRead}>Read Mode <span aria-hidden="true">↗</span></button></div>
+   <div className="boot-bottom">{slow&&!ready&&<p>Agak lama? Coba mode baca.</p>}<button ref={skip} className="inline-icon-row" onClick={onRead}><span>Mode Baca</span><ArrowUpRightIcon size={13} /></button></div>
   </div>
  </section>;
 }

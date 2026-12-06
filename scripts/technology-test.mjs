@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {technologies,featuredTechnologyIds} from '../src/data/technologies.ts';
-const confirmed=['mysql','sql','photoshop','illustrator','canva','figma','lightroom','capcut','premiere','aftereffects','resolve'].sort();
+const confirmed=['html','css','javascript','typescript','php','react','nextjs','laravel','tailwind','threejs','r3f','nodejs','npm','git','github','vscode','python','java','c','cpp','mysql','sql','express','photoshop','illustrator','canva','figma','lightroom','capcut','premiere','aftereffects','resolve'].sort();
 const used=technologies.filter(t=>t.experience==='Pernah Digunakan').map(t=>t.id).sort();
 assert.deepEqual(used,confirmed,'Only explicitly confirmed tools may be labeled used');
 assert.equal(new Set(technologies.map(t=>t.id)).size,technologies.length,'IDs must be unique');

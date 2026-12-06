@@ -2,10 +2,11 @@
 import {useState} from "react";
 import type {Project} from "@/data/portfolio";
 import {projectLink} from "@/lib/project-link";
+import { ArrowUpRightIcon } from "./Icons";
 
 export function ProjectLink({project}:{project:Project}){
  const url=projectLink(project.url);
- return <div className="project-link-row">{url?<a className="project-open-link" href={url} target="_blank" rel="noopener noreferrer">Open Link ↗</a>:<><button className="project-open-link" disabled>Open Link ↗</button><small>Tautan proyek menyusul.</small></>}</div>;
+ return <div className="project-link-row">{url?<a className="project-open-link" href={url} target="_blank" rel="noopener noreferrer"><span>Buka Tautan</span><ArrowUpRightIcon size={14} /></a>:<><button className="project-open-link" disabled><span>Tautan Menyusul</span><ArrowUpRightIcon size={14} /></button><small>Tautan proyek akan ditambahkan saat rilis.</small></>}</div>;
 }
 export function ProjectPreview({project,thumbnail=false}:{project:Project;thumbnail?:boolean}){
  const[failed,setFailed]=useState(false),original=!!project.screenshot;
